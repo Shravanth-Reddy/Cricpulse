@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CricPulse – Live cricket scores, scorecards, commentary and AI insights. Your modern cricket companion." />
+  <title>CricPulse – Live Cricket Scores & Predictions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="#" id="nav-home-btn">
+        <span class="brand-icon">🏏</span>
+        <span class="brand-name">CricPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" id="nav-home-link">Home</a>
+        <a href="#" class="nav-link" id="nav-series-link">Series</a>
+        <a href="#" class="nav-link" id="nav-teams-link">Teams</a>
+      </nav>
+      <div class="nav-right">
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          <span class="live-label">3 Live</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== PAGE: HOME ====== -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-badge"><span>⚡</span> Live Updates · AI-Powered</p>
+        <h1 class="hero-title">Cricket. Live.<br>Predicted.</h1>
+        <p class="hero-sub">Real-time scores, AI-powered insights, and in-depth analysis — all in one place.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Live Now</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">9</div><div class="hero-stat-label">Matches</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">AI</div><div class="hero-stat-label">Insights</div></div>
+        </div>
+      </div>
+      <div class="hero-bg-art">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+    </section>
+
+    <!-- Match Tabs -->
+    <main class="main-content">
+      <div class="tab-bar" role="tablist" aria-label="Match filters">
+        <button class="tab-btn active" id="tab-live" role="tab" aria-selected="true" data-tab="live">
+          <span class="tab-dot live"></span>
+          Live
+          <span class="tab-count">3</span>
+        </button>
+        <button class="tab-btn" id="tab-upcoming" role="tab" aria-selected="false" data-tab="upcoming">
+          Upcoming
+          <span class="tab-count">3</span>
+        </button>
+        <button class="tab-btn" id="tab-finished" role="tab" aria-selected="false" data-tab="finished">
+          Finished
+          <span class="tab-count">3</span>
+        </button>
+      </div>
+
+      <!-- Loading Skeletons -->
+      <div class="skeleton-container" id="skeleton-loader">
+        <div class="skeleton-card">
+          <div class="sk-row"><div class="sk-avatar"></div><div style="flex:1"><div class="sk-line sk-title" style="margin-bottom:8px"></div><div class="sk-line" style="height:10px;width:50%"></div></div></div>
+          <div class="sk-line sk-score"></div>
+          <div class="sk-divider"></div>
+          <div class="sk-line sk-sub"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="sk-row"><div class="sk-avatar"></div><div style="flex:1"><div class="sk-line sk-title" style="margin-bottom:8px"></div><div class="sk-line" style="height:10px;width:50%"></div></div></div>
+          <div class="sk-line sk-score"></div>
+          <div class="sk-divider"></div>
+          <div class="sk-line sk-sub"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="sk-row"><div class="sk-avatar"></div><div style="flex:1"><div class="sk-line sk-title" style="margin-bottom:8px"></div><div class="sk-line" style="height:10px;width:50%"></div></div></div>
+          <div class="sk-line sk-score"></div>
+          <div class="sk-divider"></div>
+          <div class="sk-line sk-sub"></div>
+        </div>
+      </div>
+
+      <!-- Match Cards -->
+      <div class="match-grid" id="match-grid"></div>
+    </main>
+  </div>
+
+  <!-- ====== PAGE: MATCH DETAIL ====== -->
+  <div id="page-detail" class="page">
+
+    <!-- Match Header -->
+    <div class="detail-header" id="detail-header">
+      <div class="detail-header-inner">
+        <button class="back-btn" id="back-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Back
+        </button>
+        <div class="match-meta-top" id="detail-series"></div>
+        <div class="versus-block">
+          <div class="team-block" id="detail-team1-block">
+            <div class="team-flag" id="detail-flag1"></div>
+            <div class="team-name" id="detail-team1"></div>
+            <div class="team-score" id="detail-score1"></div>
+            <div class="team-overs" id="detail-overs1"></div>
+          </div>
+          <div class="vs-center">
+            <span class="vs-text">VS</span>
+            <div class="match-status-badge" id="detail-status-badge"></div>
+          </div>
+          <div class="team-block" id="detail-team2-block">
+            <div class="team-flag" id="detail-flag2"></div>
+            <div class="team-name" id="detail-team2"></div>
+            <div class="team-score" id="detail-score2"></div>
+            <div class="team-overs" id="detail-overs2"></div>
+          </div>
+        </div>
+        <div class="match-summary-text" id="detail-summary"></div>
+
+        <!-- 🔮 Win Prediction Panel — shown only for live matches -->
+        <div class="prediction-panel" id="detail-prediction" style="display:none">
+          <div class="prediction-header">
+            <span class="prediction-label">🔮 Win Prediction</span>
+            <span class="prediction-powered">Powered by AI</span>
+          </div>
+
+          <!-- Split progress bar -->
+          <div class="prediction-bar-wrap">
+            <div class="prediction-bar">
+              <div class="pred-bar-team1" id="pred-bar-t1"></div>
+              <div class="pred-bar-team2" id="pred-bar-t2"></div>
+            </div>
+            <div class="prediction-labels">
+              <div class="pred-team-label" id="pred-label-t1"></div>
+              <div class="pred-team-label right" id="pred-label-t2"></div>
+            </div>
+          </div>
+
+          <!-- Insight text -->
+          <div class="prediction-insight" id="pred-insight">
+            <span class="insight-icon">💡</span>
+            <span id="pred-insight-text"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Tabs -->
+    <div class="detail-tab-bar">
+      <div class="detail-tab-bar-inner">
+        <button class="detail-tab active" data-dtab="scorecard" id="dtab-scorecard">🏏 Scorecard</button>
+        <button class="detail-tab" data-dtab="commentary" id="dtab-commentary">📢 Commentary</button>
+        <button class="detail-tab" data-dtab="stats" id="dtab-stats">📊 Stats</button>
+      </div>
+    </div>
+
+    <div class="detail-main">
+      <!-- Scorecard Tab -->
+      <div class="dtab-content active" id="dtab-content-scorecard">
+        <!-- Batting -->
+        <div class="scorecard-section">
+          <div class="section-header">
+            <h2 class="section-title">🏏 Batting</h2>
+            <span class="section-team" id="sc-batting-team"></span>
+          </div>
+          <div class="table-wrapper">
+            <table class="cricket-table" id="batting-table">
+              <thead>
+                <tr>
+                  <th>Batter</th>
+                  <th>Status</th>
+                  <th class="num">R</th>
+                  <th class="num">B</th>
+                  <th class="num">SR</th>
+                  <th class="num">4s</th>
+                  <th class="num">6s</th>
+                </tr>
+              </thead>
+              <tbody id="batting-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bowling -->
+        <div class="scorecard-section">
+          <div class="section-header">
+            <h2 class="section-title">⚾ Bowling</h2>
+            <span class="section-team" id="sc-bowling-team"></span>
+          </div>
+          <div class="table-wrapper">
+            <table class="cricket-table" id="bowling-table">
+              <thead>
+                <tr>
+                  <th>Bowler</th>
+                  <th class="num">O</th>
+                  <th class="num">M</th>
+                  <th class="num">R</th>
+                  <th class="num">W</th>
+                  <th class="num">Eco</th>
+                </tr>
+              </thead>
+              <tbody id="bowling-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Commentary Tab -->
+      <div class="dtab-content" id="dtab-content-commentary">
+        <div class="commentary-list" id="commentary-list"></div>
+      </div>
+
+      <!-- Stats Tab -->
+      <div class="dtab-content" id="dtab-content-stats">
+        <div class="stats-placeholder">
+          <div class="stats-icon">📊</div>
+          <h3>Match Stats</h3>
+          <p>Detailed statistics including run rate comparisons, partnerships, and wagon wheel will be available when the match completes.</p>
+          <div class="stats-grid" id="stats-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PAGE: TEAMS ====== -->
+  <div id="page-teams" class="page">
+
+    <!-- Teams Hero -->
+    <section class="teams-hero">
+      <div class="teams-hero-inner">
+        <p class="teams-hero-eyebrow">Explore Cricket</p>
+        <h1 class="teams-hero-title">Teams &amp; Players</h1>
+        <p class="teams-hero-sub">Browse teams across leagues and discover your favourite squads.</p>
+      </div>
+    </section>
+
+    <main class="main-content">
+
+      <!-- League Selector -->
+      <div class="league-selector-wrap">
+        <div class="league-selector" id="league-selector" role="tablist" aria-label="League selector"></div>
+      </div>
+
+      <!-- Teams Grid -->
+      <div class="teams-section-label" id="teams-section-label"></div>
+      <div class="teams-grid" id="teams-grid"></div>
+
+    </main>
+  </div>
+
+  <!-- ====== PAGE: TEAM DETAIL ====== -->
+  <div id="page-team-detail" class="page">
+
+    <!-- Team Header -->
+    <div class="team-detail-header" id="team-detail-header">
+      <div class="team-detail-header-inner">
+        <button class="back-btn" id="team-back-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Back to Teams
+        </button>
+        <div class="team-detail-identity">
+          <div class="team-detail-logo" id="td-logo"></div>
+          <div class="team-detail-info">
+            <div class="team-detail-league" id="td-league"></div>
+            <div class="team-detail-name" id="td-name"></div>
+            <div class="team-detail-meta" id="td-meta"></div>
+          </div>
+        </div>
+        <!-- Team quick stats -->
+        <div class="team-detail-stats" id="td-stats"></div>
+      </div>
+    </div>
+
+    <!-- Player tabs -->
+    <div class="player-type-bar">
+      <div class="player-type-bar-inner">
+        <button class="player-type-btn active" data-role="all"  id="ptype-all">All Players</button>
+        <button class="player-type-btn" data-role="Batsman"     id="ptype-bat">Batters</button>
+        <button class="player-type-btn" data-role="Bowler"      id="ptype-bowl">Bowlers</button>
+        <button class="player-type-btn" data-role="All-rounder" id="ptype-ar">All-rounders</button>
+        <button class="player-type-btn" data-role="Wicketkeeper" id="ptype-wk">Keepers</button>
+      </div>
+    </div>
+
+    <div class="players-main">
+      <div class="players-grid" id="players-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-brand">🏏 CricPulse</span>
+      <span class="footer-copy">© 2025 • Built with ❤️ for cricket fans</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="teams.js"></script>
+</body>
+</html>
